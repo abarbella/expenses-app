@@ -23,9 +23,9 @@ object CsvExporter {
         var totalCents = 0L
         for (expense in sorted) {
             totalCents += expense.amountCents
-            val safeNote = expense.note.replace(""", """")
+            val safeNote = expense.note.replace("\"", "\"\"")
             val amountStr = Formatters.formatCents(expense.amountCents)
-            sb.appendLine("${expense.date};${expense.category.label};"$safeNote";$amountStr")
+            sb.appendLine("${expense.date};${expense.category.label};\"$safeNote\";$amountStr")
         }
         sb.appendLine("TOTALE;;;${Formatters.formatCents(totalCents)}")
 
