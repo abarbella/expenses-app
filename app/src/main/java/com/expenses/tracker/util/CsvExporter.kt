@@ -16,16 +16,16 @@ object CsvExporter {
 
         val sb = StringBuilder()
         // UTF-8 BOM for Excel compatibility
-        sb.append('﻿')
+        sb.append('\uFEFF')
         sb.appendLine("Data;Categoria;Nota;Importo (EUR)")
 
         val sorted = expenses.sortedWith(compareBy<Expense> { it.date }.thenBy { it.createdAt })
         var totalCents = 0L
         for (expense in sorted) {
             totalCents += expense.amountCents
-            val safeNote = expense.note.replace(""", """")
+            val safeNote = expense.note.replace("\"", "\"\"")
             val amountStr = Formatters.formatCents(expense.amountCents)
-            sb.appendLine("${expense.date};${expense.category.label};"$safeNote";$amountStr")
+            sb.appendLine("${expense.date};${expense.category.label};\"$safeNote\";$amountStr")
         }
         sb.appendLine("TOTALE;;;${Formatters.formatCents(totalCents)}")
 
